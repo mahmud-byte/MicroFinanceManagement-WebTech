@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Accountant Registration</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="CSS/Accountantregistration.css">
+</head>
+
+<body>
+
+<center class="page-header">
+    <h1>MicroFinance Management</h1>
+    <h3>Accountant Registration</h3>
+</center>
+
+<br>
+
+<form class="registration-form" onsubmit="return validateForm()" novalidate>
+
+    <center>
+    <fieldset class="section-card">
+        <legend>Personal Details</legend>
+
+        <table cellpadding="5">
+            <tr>
+    <td>First Name:</td>
+    <td>
+        <input type="text" id="firstname"
+               onkeyup="checkFirstName()">
+        <span id="firstnameMessage"></span>
+    </td>
+</tr>
+
+            <tr>
+                <td>Last Name:</td>
+                <td>
+                    <input type="text" id="lastname" name="lastname"
+                           onkeyup="checkLastName()" >
+                    <span id="lastnameMessage"></span>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Employee ID:</td>
+                <td>
+                    <input type="text" id="employeeid" name="employeeid" >
+                </td>
+            </tr>
+
+            <tr>
+                <td>Phone:</td>
+                <td>
+                    <input type="tel" id="phone" name="phone"
+                           onkeyup="checkPhone()" >
+                    <span id="phoneMessage"></span>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Email:</td>
+                <td>
+                    <input type="text" id="email" name="email"
+                           onkeyup="checkEmail()">
+                    <span id="emailMessage"></span>
+                </td>
+            </tr>
+        </table>
+    </fieldset>
+    </center>
+
+    <br>
+
+    <center>
+    <fieldset class="section-card">
+        <legend>Professional Details</legend>
+
+        <table cellpadding="5">
+            <tr>
+                <td>Qualification:</td>
+                <td>
+                    <select name="qualification" id="qualification">
+                        <option value="">Select Qualification</option>
+                        <option>HSC</option>
+                        <option>BBA</option>
+                        <option>B.Com</option>
+                        <option>MBA</option>
+                        <option>M.Com</option>
+                        <option>Other</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Experience:</td>
+                <td>
+                    <select name="experience" id="experience">
+                        <option value="">Select Experience</option>
+                        <option>Fresher</option>
+                        <option>1-2 Years</option>
+                        <option>3-5 Years</option>
+                        <option>5+ Years</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Assigned Branch:</td>
+                <td>
+                    <select name="branch" id="branch">
+                        <option value="">Select Branch</option>
+                        <option>Mymensingh</option>
+                        <option>Dhaka</option>
+                        <option>Chattogram</option>
+                        <option>Rajshahi</option>
+                        <option>Khulna</option>
+                        <option>Sylhet</option>
+                        <option>Rangpur</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Joining Date:</td>
+                <td>
+                    <input type="date" name="joiningdate"
+                           id="joiningdate">
+                </td>
+            </tr>
+        </table>
+    </fieldset>
+    </center>
+
+    <br>
+
+    <center>
+    <fieldset class="section-card">
+        <legend>Login Details</legend>
+
+        <table cellpadding="5">
+            <tr>
+                <td>Username:</td>
+                <td>
+                    <input type="text" id="username" name="username"
+                           onkeyup="checkUsername()">
+                    <span id="usernameMessage"></span>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Password:</td>
+                <td>
+                    <input type="password" id="password" name="password"
+                           onkeyup="checkPassword()">
+                </td>
+            </tr>
+
+            <tr>
+                <td>Confirm Password:</td>
+                <td>
+                    <input type="password" id="confirmpassword"
+                           name="confirmpassword"
+                           onkeyup="checkPassword()">
+                    <span id="passwordMessage"></span>
+                </td>
+            </tr>
+        </table>
+    </fieldset>
+    </center>
+
+    <br>
+
+    <center class="form-actions">
+        <button type="submit" class="btn-submit">Submit</button>
+        <button type="reset" class="btn-reset"
+        onclick="clearMessages()">Reset</button>
+        <p id="successMessage"></p>
+    </center>
+
+</form>
+
+<script src="./Accountantregistration.js"></script>
+
+<br>
+
+<center>
+    <p>&copy; 2026 MicroFinance Management. All Rights Reserved.</p>
+</center>
+
+</body>
+</html>
