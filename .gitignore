@@ -1,0 +1,23 @@
+
+# Old backup files
+ADMIN_git_backup/
+**/.git/
+
+# VS Code settings
+.vscode/
+**/.vscode/
+
+# Uploaded personal files
+uploads/*
+!uploads/.gitkeep
+
+# Unnecessary text backup files
+*.txt
+
+# Practice files not needed
+ADMIN/PractiseLab.html
+ADMIN/PractiseLab.css
+
+# System files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="LoginPage.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <center class="header">
+        <h1>MicroFinance Management</h1>
+    </center>
+
+    <!-- Login Form -->
+    <form class="login-form" onsubmit="return validateForm()" novalidate>
+
+        <fieldset class="login-box">
+            <legend>Login Information</legend>
+
+            <table class="login-table">
+
+                <!-- Username -->
+                <tr>
+                    <td>
+                        <label for="username">Username:</label>
+                    </td>
+                    <td>
+                        <input type="text"
+                               id="username"
+                               name="username"
+                               placeholder="Enter username"
+                               onkeyup="checkUsername()"
+                               required>
+                        <span id="usernameMessage"></span>
+                    </td>
+                </tr>
+
+                <!-- Password -->
+                <tr>
+                    <td>
+                        <label for="password">Password:</label>
+                    </td>
+                    <td>
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               placeholder="Enter password"
+                               onkeyup="checkPassword()"
+                               required>
+                        <span id="passwordMessage"></span>
+                    </td>
+                </tr>
+
+                <!-- Buttons -->
+                <tr>
+                    <td colspan="2" align="center">
+                        <button type="submit" class="login-button">
+                            Login
+                        </button>
+
+                        <button type="reset"
+                                class="reset-button"
+                                onclick="clearMessages()">
+                            Reset
+                        </button>
+                    </td>
+                </tr>
+
+            </table>
+
+            <p id="successMessage"></p>
+
+        </fieldset>
+    </form>
+
+    <!-- Register Link -->
+    <center class="register-section">
+        <p>Don't have an account?</p>
+        <a href="AdminRegistration.html" class="page-link">
+            Register Here
+        </a>
+
+        <p>
+            <a href="HomePage.html" class="page-link">
+                Back to Home
+            </a>
+        </p>
+    </center>
+
+    <!-- JavaScript File -->
+    <script src="./LoginPage.js"></script>
+
+</body>
+</html>

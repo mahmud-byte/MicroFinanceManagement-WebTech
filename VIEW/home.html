@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+
+
+<body>
+
+<form>
+    <fieldset>
+        <legend>Account Details</legend>
+
+        <table>
+            <tr>
+                <td>Email:</td>
+                <td>
+                    <input type="email" name="email">
+                </td>
+
+                <td>Password:</td>
+                <td>
+                    <input type="password" name="password">
+                </td>
+            </tr>
+
+            <tr>
+                <td>Applicant ID:</td>
+                <td>
+                    <input type="text" name="applicant_id">
+                </td>
+
+                <td>Profile Type:</td>
+                <td>
+                    <select name="profile_type">
+                        <option>Fresher</option>
+                        <option>Experienced</option>
+                    </select>
+                </td>
+            </tr>
+        </table>
+    </fieldset>
+
+    <br>
+
+    <fieldset>
+        <legend>Personal Details</legend>
+
+        <table>
+            <tr>
+                <td>Name:</td>
+                <td>
+                    <input type="text" name="name">
+                </td>
+
+                <td>Gender:</td>
+                <td>
+                    <input type="radio" name="gender" value="Male">
+                    <label>Male</label>
+
+                    <input type="radio" name="gender" value="Female">
+                    <label>Female</label>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Date of Birth:</td>
+                <td>
+                    <input type="date" name="dob">
+                </td>
+
+                <td>Phone:</td>
+                <td>
+                    <input type="tel" name="phone">
+                </td>
+            </tr>
+        </table>
+    </fieldset>
+
+    <br>
+
+
+    <!-- Education Information -->
+    <fieldset>
+        <legend>Education Information</legend>
+
+        <table>
+            <tr>
+                <td>Qualification:</td>
+                <td>
+                    <select name="qualification">
+                        <option>SSC</option>
+                        <option>HSC</option>
+                        <option>Diploma</option>
+                        <option>Bachelor</option>
+                        <option>Master</option>
+                    </select>
+                </td>
+
+                <td>CGPA:</td>
+                <td>
+                    <input type="number" name="cgpa">
+                </td>
+            </tr>
+
+            <tr>
+                <td>University:</td>
+                <td>
+                    <input type="text" name="university">
+                </td>
+
+                <td>Passing Year:</td>
+                <td>
+                    <input type="number" name="passing_year">
+                </td>
+            </tr>
+        </table>
+    </fieldset>
+
+    <br>
+
+
+    
+    <fieldset>
+        <legend>Job Preference</legend>
+
+        <table>
+            <tr>
+                <td>Department:</td>
+                <td>
+                    <select name="department">
+                        <option>Software Engineering</option>
+                        <option>Computer Science</option>
+                        <option>Information Technology</option>
+                        <option>Database</option>
+                        <option>Networking</option>
+                    </select>
+                </td>
+
+                <td>Job Type:</td>
+                <td>
+                    <input type="radio" name="job_type" value="Full Time">
+                    <label>Full Time</label>Full Time
+
+                    <input type="radio" name="job_type" value="Part Time">
+                    <label>Part Time</label>Part Time
+                </td>
+            </tr>
+
+            <tr>
+                <td>Expected Salary:</td>
+                <td>
+                    <input type="text" name="salary">
+                </td>
+
+                <td>Experience:</td>
+                <td>
+                    <select name="experience">
+                        <option>0 Year</option>
+                        <option>1 Year</option>
+                        <option>2 Years</option>
+                        <option>3 Years</option>
+                        <option>4+ Years</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Career Objective:</td>
+                <td colspan="3">
+                    <textarea name="career_objective"
+                              rows="4"
+                              cols="35">
+                    </textarea>
+                </td>
+            </tr>
+        </table>
+    </fieldset>
+
+    <br>
+
+
+    <fieldset>
+        <legend>Skills &amp; Portfolio</legend>
+
+        <table>
+            <tr>
+                <td>Skills:</td>
+                <td>
+                    <input type="checkbox" name="skills" value="HTML">
+                    HTML
+
+                    <input type="checkbox" name="skills" value="Python">
+                    Python
+
+                    <input type="checkbox" name="skills" value="Java">
+                    Java
+
+                    <input type="checkbox" name="skills" value="SQL">
+                    SQL
+                </td>
+            </tr>
+        </table>
+    </fieldset>
+
+
+    <br>
+
+
+    <center>
+        <input type="submit" value="Apply Now">
+        <input type="reset" value="Clear Form">
+    </center>
+
+</form>
+
+</body>
+</html>

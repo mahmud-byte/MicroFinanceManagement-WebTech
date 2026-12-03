@@ -1,0 +1,96 @@
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #e7c19f;
+}
+
+.header {
+    background: #664930;
+    color: #FFDBBB;
+    padding: 15px;
+    margin: -20px -20px 25px;
+}
+
+h1 {
+    font-size: 40px;
+}
+
+.login-form {
+    max-width: 450px;
+    margin: auto;
+}
+
+.login-box {
+    background: #CCBEB1;
+    border: 1px solid #5f4731;
+    border-radius: 10px;
+    box-shadow: 0 3px 6px #CCBEB1;
+}
+
+.login-table {
+    width: 100%;
+}
+
+td {
+    padding: 6px;
+}
+
+#username,
+#password {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #997E67;
+    border-radius: 4px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.login-button,
+.reset-button {
+    background: #B99F89;
+    color: #664930;
+    padding: 8px 15px;
+    margin: 5px;
+    border: 2px solid #000000;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.login-button:hover,
+.reset-button:hover {
+    background: #997E67;
+    color: white;
+}
+
+.register-section {
+    margin: 20px;
+}
+
+.page-link {
+    color: #664930;
+    text-decoration: none;
+}
+
+.page-link:hover {
+    color: #997E67;
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .header {
+        margin: -10px -10px 20px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .login-box {
+        padding: 8px;
+    }
+}

@@ -1,0 +1,111 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Times New Roman';
+    background: #FFDBBB;
+    color: #664930;
+    line-height: 1.6;
+}
+
+.header {
+    background: #633812;
+    color: #FFDBBB;
+    padding: 20px;   
+}
+
+h1 {
+    font-size: 40px;
+    margin: 0;
+}
+
+.navbar {
+    background: #aa9786;
+    padding: 12px;
+    position: sticky;
+    top: 10px;
+}
+
+.nav-link {
+    padding: 8px;
+    margin: 10px;
+    color: #664930;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: 0.8s;
+}
+
+.nav-link:hover,
+.active {
+    background: #664930;
+    color: white;
+}
+
+.welcome {
+    background: #FFDBBB;
+    padding: 30px 15px;
+    font-weight: bold;
+}
+
+h2 {
+    color: #664930;
+    font-size: 30px;
+}
+
+.welcome-text {
+    max-width: 600px;
+    margin: auto auto;
+}
+.main-button {
+    background: #a18266;
+    border: 3px solid #361b03;
+    border-radius: 20px;
+    padding: 10px 20px;
+    margin: 8px;
+    transition: 0.5s;
+    font-weight: bold;
+}
+
+.button-link {
+    color: #FFDBBB;
+    text-decoration: none;
+}
+
+.main-button:hover {
+    background: #c7baaf;
+    box-shadow: 0 4px 8px #be9e7f;
+}
+
+.about-section {
+    padding: 8px;
+    background-color: #9c8066;
+}
+
+.about-content,
+.services-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 10px;
+}
+
+.services-section,
+.contact-section {
+    background: #a58567;
+    padding: 4px;
+}
+
+.services-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: auto;
+}
+
+.contact-text {
+    margin: 20px;
+}
+
+.footer {
+    background: #664930;
+    color: #FFDBBB;
+    padding: 12px;
+}

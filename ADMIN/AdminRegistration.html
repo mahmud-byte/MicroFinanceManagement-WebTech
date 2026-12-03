@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Registration</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="AdminRegistration.css">
+</head>
+<body>
+
+<center class="header">
+    <h1>MicroFinance Management</h1>
+    <h3>Admin Registration Form</h3>
+</center>
+
+<form name="myForm" onsubmit="return validateForm()" novalidate>
+
+    <fieldset>
+        <legend>Personal Information</legend>
+        <table cellpadding="5">
+
+            <tr>
+                <td>First Name:</td>
+                <td>
+                    <input type="text" id="firstname" name="firstname"
+                           onkeyup="checkFirstName()">
+                    <span id="firstnameMessage"></span>
+                </td>
+            </tr>
+
+            <tr>
+                <td><label for="lastname">Last Name:</label></td>
+                <td>
+                    <input type="text" id="lastname" name="lastname"
+                           onkeyup="checkLastName()">
+                    <span id="lastnameMessage"></span>
+                </td>
+            </tr>
+
+            <tr>
+                <td><label for="adminid">Admin ID:</label></td>
+                <td>
+                    <input type="text" id="adminid" name="adminid"
+                           onkeyup="checkAdminID()">
+                    <span id="adminidMessage"></span>
+                </td>
+            </tr>
+
+            <tr>
+                <td><label for="dob">Date of Birth:</label></td>
+                <td>
+                    <input type="date" id="dob" name="dob">
+                    <span id="dobMessage"></span>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Gender:</td>
+                <td>
+                    <input type="radio" id="male" name="gender" value="Male">
+                    <label for="male">Male</label>
+
+                    <input type="radio" id="female" name="gender" value="Female">
+                    <label for="female">Female</label>
+
+                    <span id="genderMessage"></span>
+                </td>
+            </tr>
+
+            <tr>
+                <td><label for="phone">Phone Number:</label></td>
+                <td>
+                    <input type="tel" id="phone" name="phone"
+                           onkeyup="checkPhone()">
+                    <span id="phoneMessage"></span>
+                </td>
+            </tr>
+
+            <tr>
+                <td><label for="email">Email Address:</label></td>
+                <td>
+                    <input type="text" id="email" name="email"
+                           onkeyup="checkEmail()">
+                    <span id="emailMessage"></span>
+                </td>
+            </tr>
+
+            <tr>
+                <td><label for="presentaddress">Present Address:</label></td>
+                <td>
+                    <textarea id="presentaddress" name="presentaddress"
+                              rows="2" cols="25"
+                              onkeyup="checkPresentAddress()"></textarea>
+                    <span id="presentaddressMessage"></span>
+                </td>
+            </tr>
+
+            <tr>
+                <td><label for="permanentaddress">Permanent Address:</label></td>
+                <td>
+                    <textarea id="permanentaddress" name="permanentaddress"
+                              rows="2" cols="25"
+                              onkeyup="checkPermanentAddress()"></textarea>
+                    <span id="permanentaddressMessage"></span>
+                </td>
+            </tr>
+
+        </table>
+    </fieldset>
+
+    <br>
+
+    <fieldset>
+        <legend>Administrative Details</legend>
+        <table cellpadding="5">
+
+            <tr>
+                <td><label for="adminrole">Admin Role:</label></td>
+                <td>
+                    <select id="adminrole" name="adminrole">
+                        <option value="">Select Admin Role</option>
+                        <option value="Super Admin">Super Admin</option>
+                        <option value="Branch Admin">Branch Admin</option>
+                        <option value="System Admin">System Admin</option>
+                    </select>
+                    
+                </td>
+            </tr>
+
+            <tr>
+                <td><label for="branch">Assigned Branch:</label></td>
+                <td>
+                    <select id="branch" name="branch">
+                        <option value="">Select Branch</option>
+                        <option value="Narsingdi Branch">Narsingdi Branch</option>
+                        <option value="Dhaka Branch">Dhaka Branch</option>
+                        <option value="Chittagong Branch">Chittagong Branch</option>
+                    </select>
+                    
+                </td>
+            </tr>
+
+            <tr>
+                <td><label for="joiningdate">Joining Date:</label></td>
+                <td>
+                    <input type="date" id="joiningdate" name="joiningdate">
+                  
+                </td>
+            </tr>
+
+        </table>
+    </fieldset>
+
+    <br>
+
+    <fieldset>
+        <legend>Account Information</legend>
+        <table cellpadding="5">
+
+            <tr>
+                <td><label for="username">Username:</label></td>
+                <td>
+                    <input type="text" id="username" name="username"
+                           onkeyup="checkUsername()">
+                    <span id="usernameMessage"></span>
+                </td>
+            </tr>
+
+            <tr>
+                <td><label for="password">Password:</label></td>
+                <td>
+                    <input type="password" id="password" name="password"
+                           onkeyup="checkPassword()">
+                    <span id="passwordMessage"></span>
+                </td>
+            </tr>
+
+            <tr>
+                <td><label for="confirm_password">Confirm Password:</label></td>
+                <td>
+                    <input type="password" id="confirm_password"
+                           name="confirm_password"
+                           onkeyup="checkPassword()">
+                    <span id="confirmPasswordMessage"></span>
+                </td>
+            </tr>
+
+        </table>
+    </fieldset>
+
+    <br>
+
+<center>
+    <button type="submit">Submit</button>
+    <button type="reset">Reset</button>
+</center>
+
+</form>
+
+<script src="AdminRegistration.js"></script>
+</body>
+</html>
