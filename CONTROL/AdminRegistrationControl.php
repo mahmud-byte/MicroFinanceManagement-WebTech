@@ -1,235 +1,216 @@
 
 <?php
 
-session_start();
+include "../MODEL/db.php";
 
-
-// PREVIOUS ERROR MESSAGE
-
-$flash = $_SESSION["registration_flash"] ?? array();
-
-unset($_SESSION["registration_flash"]);
-
-
-$firstnameError = $flash["firstnameError"] ?? "";
-$lastnameError = $flash["lastnameError"] ?? "";
-$phoneError = $flash["phoneError"] ?? "";
-$emailError = $flash["emailError"] ?? "";
-$usernameError = $flash["usernameError"] ?? "";
-$passwordError = $flash["passwordError"] ?? "";
-$confirmPasswordError = $flash["confirmPasswordError"] ?? "";
-$fileError = $flash["fileError"] ?? "";
-
-$successMessage = $flash["successMessage"] ?? "";
+$firstnameError = $lastnameError = $genderError = "";
+$phoneError = $emailError = $usernameError = "";
+$passwordError = $fileError = "";
+$successMessage = "";
 
 $hasError = 0;
 
-
-// FORM SUBMISSION
-
 if (isset($_POST["submit"])) {
-
-    // Reset previous errors
-
-    $firstnameError = "";
-    $lastnameError = "";
-    $phoneError = "";
-    $emailError = "";
-    $usernameError = "";
-    $passwordError = "";
-    $confirmPasswordError = "";
-    $fileError = "";
-    $successMessage = "";
-
-    $hasError = 0;
-
-
-    // RECEIVE FORM DATA
 
     $firstname = trim($_POST["firstname"] ?? "");
     $lastname = trim($_POST["lastname"] ?? "");
+    $gender = $_POST["gender"] ?? "";
     $phone = trim($_POST["phone"] ?? "");
     $email = trim($_POST["email"] ?? "");
     $username = trim($_POST["username"] ?? "");
-
     $password = $_POST["password"] ?? "";
-    $confirm_password = $_POST["confirm_password"] ?? "";
 
 
-    // FIRST NAME VALIDATION
+    // First Name Validation
 
-    if (strlen($firstname) < 5) {
-
-        $firstnameError = "First Name must contain at least 5 characters.";
+    if (empty($firstname)) {
+        $firstnameError = "First Name is required.";
         $hasError = 1;
-
+    }
+    elseif (!preg_match("/^[a-zA-Z ]+$/", $firstname)) {
+        $firstnameError = "Only letters and spaces are allowed.";
+        $hasError = 1;
     }
 
 
-    // LAST NAME VALIDATION
+    // Last Name Validation
 
-    if (strlen($lastname) < 5) {
-
-        $lastnameError = "Last Name must contain at least 5 characters.";
+    if (empty($lastname)) {
+        $lastnameError = "Last Name is required.";
         $hasError = 1;
-
+    }
+    elseif (!preg_match("/^[a-zA-Z ]+$/", $lastname)) {
+        $lastnameError = "Only letters and spaces are allowed.";
+        $hasError = 1;
     }
 
 
-    // PHONE VALIDATION
+    // Gender Validation
 
-    if (!preg_match("/^01[0-9]{9}$/", $phone)) {
-
-        $phoneError = "Phone must start with 01 and contain 11 digits.";
+    if (empty($gender)) {
+        $genderError = "Please select your gender.";
         $hasError = 1;
-
+    }
+    elseif (!in_array($gender, ["Male", "Female"], true)) {
+        $genderError = "Invalid gender selection.";
+        $hasError = 1;
     }
 
 
-    // EMAIL VALIDATION
+    // Phone Validation
 
-    if (strpos($email, "@") === false) {
-
-        $emailError = "Email must contain @.";
+    if (empty($phone)) {
+        $phoneError = "Phone number is required.";
         $hasError = 1;
-
+    }
+    elseif (!preg_match("/^01[0-9]{9}$/", $phone)) {
+        $phoneError = "Phone must contain 11 digits and start with 01.";
+        $hasError = 1;
     }
 
 
-    // USERNAME VALIDATION
+    // Email Validation
 
-    if (!preg_match("/[0-9]/", $username)) {
+    if (empty($email)) {
+        $emailError = "Email is required.";
+        $hasError = 1;
+    }
+    elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $emailError = "Invalid email format.";
+        $hasError = 1;
+    }
 
+
+    // Username Validation
+
+    if (empty($username)) {
+        $usernameError = "Username is required.";
+        $hasError = 1;
+    }
+    elseif (!preg_match("/[0-9]/", $username)) {
         $usernameError = "Username must contain at least one number.";
         $hasError = 1;
-
     }
 
 
-    // PASSWORD VALIDATION
+    // Password Validation
 
     if (empty($password)) {
-
         $passwordError = "Password is required.";
         $hasError = 1;
-
     }
-
-
-    // CONFIRM PASSWORD VALIDATION
-
-    if ($password != "" && $confirm_password == "") {
-
-        $confirmPasswordError = "Passwords do not match.";
+    elseif (strlen($password) < 8) {
+        $passwordError = "Password must contain at least 8 characters.";
         $hasError = 1;
-
     }
 
-    elseif ($confirm_password != "" &&
-            strcmp($password, $confirm_password) != 0) {
 
-        $confirmPasswordError = "Passwords do not match.";
+    // File Validation
+
+    if (empty($_FILES["myfile"]["name"])) {
+        $fileError = "Please select a file.";
         $hasError = 1;
-
     }
-
-
-    // FILE VALIDATION
-
-    if (!isset($_FILES["myfile"]) ||
-        $_FILES["myfile"]["error"] == UPLOAD_ERR_NO_FILE) {
-
-        $fileError = "Please choose a file.";
-        $hasError = 1;
-
-    }
-
-    elseif ($_FILES["myfile"]["error"] != UPLOAD_ERR_OK) {
-
+    elseif ($_FILES["myfile"]["error"] != 0) {
         $fileError = "File upload failed.";
         $hasError = 1;
-
     }
-
     else {
 
-        $fileType = mime_content_type($_FILES["myfile"]["tmp_name"]);
+        $type = mime_content_type($_FILES["myfile"]["tmp_name"]);
 
-        if ($fileType != "image/jpeg" &&
-            $fileType != "image/png") {
-
-            $fileError = "Only JPG, JPEG and PNG files are allowed.";
+        if ($type != "image/jpeg" && $type != "image/png") {
+            $fileError = "Only JPG and PNG files are allowed.";
             $hasError = 1;
-
         }
-
         elseif ($_FILES["myfile"]["size"] > 2 * 1024 * 1024) {
-
-            $fileError = "File size must not exceed 2 MB.";
+            $fileError = "Maximum file size is 2 MB.";
             $hasError = 1;
-
         }
 
     }
 
 
-    // FILE UPLOAD
+    // Database Operations
 
     if (empty($hasError)) {
 
-        $filename = time() . "_" . basename($_FILES["myfile"]["name"]);
+        $mydb = new mydb();
 
-        $destination = __DIR__ . "/../uploads/" . $filename;
+        $connobj = $mydb->openConn();
 
-        if (move_uploaded_file(
-            $_FILES["myfile"]["tmp_name"],
-            $destination
-        )) {
 
-            $successMessage = "Registration Validation Successful! File Uploaded Successfully.";
+        // Check Existing Username or Email
+
+        if ($mydb->checkAdminExists($connobj, $username, $email)) {
+
+            $usernameError = "Username or Email already exists.";
 
         }
-
         else {
 
-            $fileError = "File upload failed.";
-            $hasError = 1;
+            // File Upload
+
+            $uploadDir = __DIR__ . "/../uploads/";
+
+            if (!is_dir($uploadDir)) {
+                mkdir($uploadDir, 0777, true);
+            }
+
+            $extension = ($type == "image/png") ? "png" : "jpg";
+
+            $newName = "admin_" . time() . "_" . uniqid() . "." . $extension;
+
+            $filename = $uploadDir . $newName;
+
+
+            if (move_uploaded_file($_FILES["myfile"]["tmp_name"], $filename)) {
+
+                // Password Hash
+
+                $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+
+
+                // Insert Admin
+
+                if ($mydb->insertAdmin(
+                    $connobj,
+                    $firstname,
+                    $lastname,
+                    $gender,
+                    $phone,
+                    $email,
+                    $username,
+                    $hashedPassword,
+                    $newName
+                )) {
+
+                    $mydb->closeConn($connobj);
+
+                    header("Location: ../VIEW/LoginPageView.php");
+                    exit();
+
+                }
+                else {
+
+                    unlink($filename);
+
+                    $successMessage = "Registration Failed: " . $connobj->error;
+
+                }
+
+            }
+            else {
+
+                $fileError = "File upload failed.";
+
+            }
 
         }
 
+        $mydb->closeConn($connobj);
+
     }
-
-
-    // SAVE ERROR AND SUCCESS MESSAGES
-
-    $_SESSION["registration_flash"] = array(
-
-        "firstnameError" => $firstnameError,
-
-        "lastnameError" => $lastnameError,
-
-        "phoneError" => $phoneError,
-
-        "emailError" => $emailError,
-
-        "usernameError" => $usernameError,
-
-        "passwordError" => $passwordError,
-
-        "confirmPasswordError" => $confirmPasswordError,
-
-        "fileError" => $fileError,
-
-        "successMessage" => $successMessage
-
-    );
-
-
-    // REDIRECT AFTER FORM SUBMISSION
-
-    header("Location: AdminRegistrationView.php");
-
-    exit();
 
 }
 

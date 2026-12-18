@@ -1,5 +1,5 @@
 
-<?php include "../CONTROL/AdminRegistrationControl.php"; ?>
+<?php include __DIR__ . "/../CONTROL/AdminRegistrationControl.php"; ?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -38,9 +38,7 @@
 
             <tr>
 
-                <td>
-                    <label for="firstname">First Name:</label>
-                </td>
+                <td>First Name:</td>
 
                 <td>
 
@@ -59,9 +57,7 @@
 
             <tr>
 
-                <td>
-                    <label for="lastname">Last Name:</label>
-                </td>
+                <td>Last Name:</td>
 
                 <td>
 
@@ -105,9 +101,7 @@
 
             <tr>
 
-                <td>
-                    <label for="phone">Phone Number:</label>
-                </td>
+                <td>Phone Number:</td>
 
                 <td>
 
@@ -126,9 +120,7 @@
 
             <tr>
 
-                <td>
-                    <label for="email">Email Address:</label>
-                </td>
+                <td>Email Address:</td>
 
                 <td>
 
@@ -160,46 +152,32 @@
 
         <table cellpadding="5">
 
-            <tr>
 
-                <td>
-                    <label for="username">Username:</label>
-                </td>
+<tr>
+    <td>Username:</td>
+    <td>
 
-                <td>
+        <input type="text" id="username" name="username">
 
-                    <input type="text"
-                           id="username"
-                           name="username">
+        <span style="color:red">
+            <?php echo $usernameError; ?>
+        </span>
 
-                    <span style="color:red">
-                        <?php echo $usernameError; ?>
-                    </span>
+        <span id="usernameStatus"></span>
 
-                </td>
+    </td>
+</tr>
 
-            </tr>
 
 
             <tr>
-
-                <td>
-                    <label for="password">Password:</label>
-                </td>
-
-                <td>
-
-                    <input type="password"
-                           id="password"
-                           name="password">
-
-                    <span style="color:red">
-                        <?php echo $passwordError; ?>
-                    </span>
-
-                </td>
-
-            </tr>
+  <tr>
+    <td>Password:</td>
+    <td>
+        <input type="password" id="password" name="password">
+        <span style="color:red"><?php echo $passwordError; ?></span>
+    </td>
+</tr>
 
         </table>
 
@@ -219,16 +197,11 @@
 
             <tr>
 
-                <td>
-                    <label for="myfile">Choose File:</label>
-                </td>
+                <td>Choose File:</td>
 
                 <td>
 
-                    <input type="file"
-                           id="myfile"
-                           name="myfile"
-                           accept=".jpg,.jpeg,.png">
+                    <input type="file" name="myfile" accept=".jpg,.jpeg,.png">
 
                     <span style="color:red">
                         <?php echo $fileError; ?>
@@ -251,21 +224,18 @@
         <input type="submit"
                name="submit"
                value="Submit">
+        <p style="color:red">
+    <?php echo $successMessage; ?>
+</p>
 
         <input type="reset"
                value="Reset">
-
-        <br><br>
-
-        <span style="color:green">
-            <?php echo $successMessage; ?>
-        </span>
 
     </center>
 
 
 </form>
-
+<script src="../js/ajax.js"></script>
 </body>
 
 </html>

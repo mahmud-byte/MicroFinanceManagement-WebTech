@@ -5,121 +5,86 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <title>Login Page</title>
-
+    <title>Admin Login</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 </head>
 
 <body>
 
+<center>
+    <h1>MicroFinance Management</h1>
+    <h3>Admin Login</h3>
+</center>
 
-    <!-- HEADER -->
+<form action="" method="POST">
 
-    <left>
+    <fieldset>
+        <legend>Login Information</legend>
 
-        <h1>MicroFinance Management</h1>
+        <table cellpadding="5">
 
-</left>
+            <tr>
+                <td>Username or Email:</td>
+                <td>
+                    <input
+                        type="text"
+                        name="username"
+                        value="<?php echo htmlspecialchars($_COOKIE["remember_username"] ?? ""); ?>"
+                    >
 
+                    <span style="color:red">
+                        <?php echo $usernameError; ?>
+                    </span>
+                </td>
+            </tr>
 
-    <!-- LOGIN FORM -->
+            <tr>
+                <td>Password:</td>
+                <td>
+                    <input type="password" name="password">
 
-    <form action="" method="POST" novalidate>
+                    <span style="color:red">
+                        <?php echo $passwordError; ?>
+                    </span>
+                </td>
+            </tr>
 
-        <fieldset>
+            <tr>
+                <td></td>
+                <td>
+                    <input type="checkbox" name="remember" value="yes">
+                    Remember Username
+                </td>
+            </tr>
 
-            <legend>Login Information</legend>
+        </table>
 
-            <table cellpadding="5">
+    </fieldset>
 
+    <br>
 
-                <!-- USERNAME OR EMAIL -->
+    <center>
 
-                <tr>
+        <input type="submit" name="login" value="Login">
 
-                    <td>
-                        <label for="username">Username or Email:</label>
-                    </td>
+        <p style="color:green">
+            <?php echo $loginError; ?>
+        </p>
 
-                    <td>
+        <?php if (isset($_SESSION["admin_id"])) { ?>
 
-                        <input type="text"
-                               id="username"
-                               name="username"
-                               placeholder="Enter username or email">
-
-                        <span style="color:red">
-                            <?php echo $usernameError; ?>
-                        </span>
-
-                    </td>
-
-                </tr>
-
-
-                <!-- PASSWORD -->
-
-                <tr>
-
-                    <td>
-                        <label for="password">Password:</label>
-                    </td>
-
-                    <td>
-
-                        <input type="password"
-                               id="password"
-                               name="password"
-                               placeholder="Enter password">
-
-                        <span style="color:red">
-                            <?php echo $passwordError; ?>
-                        </span>
-
-                    </td>
-
-                </tr>
-
-
-                <!-- BUTTONS -->
-
-                <tr>
-
-                    <td colspan="2" align="center">
-
-                        <input type="submit"
-                               name="submit"
-                               value="Login">
-
-                        <input type="reset"
-                               value="Reset">
-
-                    </td>
-
-                </tr>
-
-
-            </table>
-
-
-            <!-- SUCCESS MESSAGE -->
-
-            <p style="color:green">
-
-                <?php echo $successMessage; ?>
-
+            <p>
+                Welcome, <?php echo htmlspecialchars($_SESSION["admin_username"]); ?>
             </p>
 
+            <a href="../CONTROL/LogoutControl.php">Logout</a>
 
-        </fieldset>
+        <?php } ?>
 
-    </form>
+    </center>
 
+</form>
 
 </body>
-
 </html>
