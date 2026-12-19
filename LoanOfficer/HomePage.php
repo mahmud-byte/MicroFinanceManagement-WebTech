@@ -1,26 +1,47 @@
 
+<?php
+
+session_start();
+
+// Check Loan Officer Login Session
+if (
+    !isset($_SESSION["loan_officer_id"]) ||
+    !isset($_SESSION["user_category"]) ||
+    $_SESSION["user_category"] !== "LoanOfficer"
+) {
+    header("Location: LoginPage.html");
+    exit;
+}
+
+?>
+
 <!DOCTYPE html>
 <html>
+
 <head>
     <title>HomePage</title>
     <link rel="stylesheet" href="HomePage.css">
 </head>
 
 <body>
+
     <center class="header">
         <h1>MicroFinance Management</h1>
     </center>
 
     <center class="navbar">
-        <a href="HomePage.html" class="nav-link active">Home</a> |
-        <a href="../View/LoanOfficerRegistrationView.php" class="nav-link">Loan Officer</a> |
+        <a href="HomePage.php" class="nav-link active">Home</a> |
+        <a href="../VIEW/LoanOfficerRegistrationView.php" class="nav-link">Loan Officer</a> |
         <a href="#about" class="nav-link">About Us</a> |
         <a href="#services" class="nav-link">Our Services</a> |
         <a href="#contact" class="nav-link">Contact Us</a>
     </center>
 
     <center class="welcome">
-        <p class="welcome-text">Welcome to MicroFinance Management</p>
+
+        <p class="welcome-text">
+            Welcome to MicroFinance Management
+        </p>
 
         <p>
             Our system helps organize financial activities and
@@ -29,19 +50,49 @@
 
         <br>
 
+        <p>
+            Welcome,
+            <?php echo htmlspecialchars($_SESSION["loan_officer_name"]); ?>!
+        </p>
+
         <button class="main-button" type="button"
-                onclick="window.location.href='../View/LoginPageView.php'">
-            <a href="../View/LoginPageView.php" class="button-link">
-                Login Here
+                onclick="window.location.href='../VIEW/LoanOfficerRegistrationView.php'">
+            <a href="../VIEW/LoanOfficerRegistrationView.php" class="button-link">
+                Register Here
+            </a>
+        </button>
+
+        <!-- View Profile Button -->
+        <button class="main-button" type="button"
+                onclick="window.location.href='../VIEW/LoanOfficerProfileView.php'">
+            <a href="../VIEW/LoanOfficerProfileView.php" class="button-link">
+                View Profile
+            </a>
+        </button>
+
+        <!-- Search Loan Officer Button -->
+        <button class="main-button" type="button"
+                onclick="window.location.href='../VIEW/LoanOfficerSearchView.php'">
+            <a href="../VIEW/LoanOfficerSearchView.php" class="button-link">
+                Search Loan Officer
+            </a>
+        </button>
+
+        <!-- Change Password Button -->
+        <button class="main-button" type="button"
+                onclick="window.location.href='../VIEW/LoanOfficerChangePasswordView.php'">
+            <a href="../VIEW/LoanOfficerChangePasswordView.php" class="button-link">
+                Change Password
             </a>
         </button>
 
         <button class="main-button" type="button"
-                onclick="window.location.href='../View/LoanOfficerRegistrationView.php'">
-            <a href="../View/LoanOfficerRegistrationView.php" class="button-link">
-                Register Here
+                onclick="window.location.href='Logout.php'">
+            <a href="Logout.php" class="button-link">
+                Logout
             </a>
         </button>
+
     </center>
 
     <center class="about-section">

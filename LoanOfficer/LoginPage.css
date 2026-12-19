@@ -1,61 +1,98 @@
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
     padding: 20px;
     font-family: Arial, sans-serif;
     background: #e7c19f;
+    color: #3d2b1f;
 }
 
+/* Header */
 .header {
     background: #664930;
     color: #FFDBBB;
     padding: 15px;
     margin: -20px -20px 25px;
+    text-align: center;
 }
 
-h1 {
+.header h1 {
     font-size: 40px;
+    margin: 10px 0;
 }
 
+/* Login Form */
 .login-form {
+    width: 100%;
     max-width: 450px;
-    margin: auto;
+    margin: 30px auto;
 }
 
+/* Login Box */
 .login-box {
     background: #CCBEB1;
     border: 1px solid #5f4731;
     border-radius: 10px;
-    box-shadow: 0 3px 6px #CCBEB1;
+    box-shadow: 0 3px 8px rgba(60, 40, 25, 0.25);
+    padding: 20px;
 }
 
+.login-box h2 {
+    text-align: center;
+    color: #664930;
+    margin-top: 5px;
+    margin-bottom: 20px;
+}
+
+/* Login Table */
 .login-table {
     width: 100%;
+    border-collapse: collapse;
 }
 
-td {
-    padding: 6px;
+.login-table td {
+    padding: 10px 6px;
 }
 
+.login-table label {
+    font-weight: bold;
+    color: #664930;
+}
+
+/* Input Fields */
 #username,
 #password {
     width: 100%;
-    padding: 8px;
+    padding: 10px;
     border: 1px solid #997E67;
-    border-radius: 4px;
-    box-sizing: border-box;
+    border-radius: 5px;
     outline: none;
+    background: #fffaf5;
+    font-size: 14px;
 }
 
+#username:focus,
+#password:focus {
+    border-color: #664930;
+    box-shadow: 0 0 4px rgba(102, 73, 48, 0.4);
+}
+
+/* Buttons */
 .login-button,
 .reset-button {
     background: #B99F89;
     color: #664930;
-    padding: 8px 15px;
+    padding: 9px 18px;
     margin: 5px;
-    border: 2px solid #000000;
-    border-radius: 10px;
+    border: 2px solid #664930;
+    border-radius: 8px;
     cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
 }
 
 .login-button:hover,
@@ -64,13 +101,17 @@ td {
     color: white;
 }
 
+/* Register Section */
 .register-section {
-    margin: 20px;
+    margin: 20px 0 5px;
+    text-align: center;
+    line-height: 1.8;
 }
 
 .page-link {
     color: #664930;
     text-decoration: none;
+    font-weight: bold;
 }
 
 .page-link:hover {
@@ -78,6 +119,7 @@ td {
     text-decoration: underline;
 }
 
+/* Responsive Design */
 @media (max-width: 600px) {
     body {
         padding: 10px;
@@ -85,13 +127,53 @@ td {
 
     .header {
         margin: -10px -10px 20px;
+        padding: 12px;
     }
 
-    h1 {
-        font-size: 22px;
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .login-form {
+        margin: 20px auto;
     }
 
     .login-box {
-        padding: 8px;
+        padding: 12px;
     }
+
+    .login-table td {
+        padding: 7px 4px;
+    }
+
+    .login-button,
+    .reset-button {
+        padding: 8px 12px;
+    }
+}
+/* Remember Me Checkbox */
+.remember-me-row td {
+    padding: 10px 6px;
+    text-align: left;
+}
+
+.remember-me-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    color: #664930;
+    cursor: pointer;
+}
+
+.remember-me-label input[type="checkbox"] {
+    display: inline-block !important;
+    width: 16px !important;
+    height: 16px !important;
+    margin: 0;
+    cursor: pointer;
+    accent-color: #664930;
+    appearance: auto;
+    visibility: visible;
+    opacity: 1;
 }

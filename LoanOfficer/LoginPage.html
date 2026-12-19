@@ -1,22 +1,23 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Login Page</title>
+    <meta charset="UTF-8">
+    <title>Loan Officer Login</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="LoginPage.css">
+
+    <link rel="stylesheet"
+          href="LoginPage.css?v=2">
 </head>
 
 <body>
 
-    <!-- Header -->
     <center class="header">
         <h1>MicroFinance Management</h1>
     </center>
 
-    <!-- Login Form -->
     <form class="login-form"
-          action="../View/LoginPageView.php"
+          action="../VIEW/LoanOfficerLoginView.php"
           method="POST"
           onsubmit="return validateForm()"
           novalidate>
@@ -26,7 +27,6 @@
 
             <table class="login-table">
 
-                <!-- Username -->
                 <tr>
                     <td>
                         <label for="username">Username:</label>
@@ -42,7 +42,6 @@
                     </td>
                 </tr>
 
-                <!-- Password -->
                 <tr>
                     <td>
                         <label for="password">Password:</label>
@@ -58,12 +57,29 @@
                     </td>
                 </tr>
 
-                <!-- User Category -->
-                <input type="hidden" name="category" value="LoanOfficer">
+                <!-- Remember Me Cookie -->
+                <tr class="remember-me-row">
+                    <td colspan="2">
+                        <label class="remember-me-label">
+                            <input type="checkbox"
+                                   name="rememberMe"
+                                   value="1">
+                            Remember Me
+                        </label>
+                    </td>
+                </tr>
 
-                <!-- Buttons -->
+                <tr style="display: none;">
+                    <td colspan="2">
+                        <input type="hidden"
+                               name="category"
+                               value="LoanOfficer">
+                    </td>
+                </tr>
+
                 <tr>
                     <td colspan="2" align="center">
+
                         <button type="submit"
                                 name="submit"
                                 class="login-button">
@@ -75,6 +91,7 @@
                                 onclick="clearMessages()">
                             Reset
                         </button>
+
                     </td>
                 </tr>
 
@@ -85,22 +102,23 @@
         </fieldset>
     </form>
 
-    <!-- Register Link -->
     <center class="register-section">
+
         <p>Don't have an account?</p>
 
-        <a href="../View/LoanOfficerRegistrationView.php" class="page-link">
+        <a href="../VIEW/LoanOfficerRegistrationView.php"
+           class="page-link">
             Register Here
         </a>
 
         <p>
-            <a href="HomePage.html" class="page-link">
+            <a href="../VIEW/home.html" class="page-link">
                 Back to Home
             </a>
         </p>
+
     </center>
 
-    <!-- JavaScript File -->
     <script src="LoginPage.js"></script>
 
 </body>

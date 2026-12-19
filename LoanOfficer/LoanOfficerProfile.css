@@ -1,0 +1,98 @@
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Times New Roman';
+    background: #FFDBBB;
+    color: #664930;
+    line-height: 1.6;
+}
+
+.header {
+    background: #633812;
+    color: #FFDBBB;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 40px;
+    margin: 0;
+}
+
+.profile-container {
+    max-width: 750px;
+    margin: 35px auto;
+    padding: 25px;
+    background: #f5d1ad;
+    border: 2px solid #664930;
+    border-radius: 12px;
+}
+
+h2 {
+    color: #664930;
+    font-size: 30px;
+}
+
+.profile-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    text-align: left;
+}
+
+.profile-table th,
+.profile-table td {
+    border: 1px solid #664930;
+    padding: 12px;
+}
+
+.profile-table th {
+    background: #9c8066;
+    color: white;
+    width: 35%;
+}
+
+.profile-table td {
+    background: #FFDBBB;
+}
+
+.profile-button {
+    display: inline-block;
+    background: #664930;
+    color: #FFDBBB;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 20px;
+    font-weight: bold;
+    transition: 0.5s;
+}
+
+.profile-button:hover {
+    background: #a18266;
+    box-shadow: 0 4px 8px #be9e7f;
+}
+
+.error-message {
+    color: red;
+    font-weight: bold;
+}
+
+/* Delete Account Button */
+.delete-button {
+    background-color: #9b2226;
+    color: white;
+    border: 2px solid #641417;
+    border-radius: 8px;
+    padding: 10px 22px;
+    margin: 12px;
+    font-family: 'Times New Roman', serif;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.delete-button:hover {
+    background-color: #641417;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}

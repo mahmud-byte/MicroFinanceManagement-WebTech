@@ -94,7 +94,7 @@ if (isset($_POST["submit"])) {
 
     }
 
-    elseif (!in_array($category, ["Admin"], true)) {
+    elseif (!in_array($category, ["Admin", "LoanOfficer"], true)) {
 
         $categoryError = "Invalid User Category.";
         $hasError = 1;
@@ -128,7 +128,7 @@ if (isset($_POST["submit"])) {
 
     // REDIRECT TO VIEW PAGE
 
-    header("Location: LoginPageView.php");
+    header("Location: ../VIEW/LoginPageView.php");
 
     exit();
 
