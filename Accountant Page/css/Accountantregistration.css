@@ -1,0 +1,216 @@
+
+/* General */
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #FFDBBB;
+    color: #664930;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Header */
+.page-header {
+    background: #633812;
+    color: #FFDBBB;
+    padding: 20px;
+    margin: -20px -20px 25px;
+    border-bottom: 4px solid #8b5f38;
+    box-shadow: 0 3px 8px #CCBEB1;
+    position: relative;
+    z-index: 1;
+}
+
+h1 {
+    font-size: 40px;
+    margin: 0;
+}
+
+h3 {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+/* Registration Form */
+.registration-form {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+/* Section Cards */
+.section-card {
+    width: 100%;
+    box-sizing: border-box;
+    background: #CCBEB1;
+    border: 1px solid #997E67;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 15px 0;
+    box-shadow: 0 3px 8px #B99F89;
+    overflow: auto;
+}
+
+/* Section Heading */
+legend {
+    font-size: 18px;
+    font-weight: bold;
+    color: #664930;
+    padding: 0 8px;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-spacing: 8px;
+}
+
+td {
+    padding: 5px;
+    font-size: 16px;
+    vertical-align: top;
+}
+
+/* Input Fields */
+input,
+select {
+    width: 100%;
+    max-width: 350px;
+    padding: 9px;
+    box-sizing: border-box;
+    border: 1px solid #997E67;
+    border-radius: 5px;
+    background: #FFF8F0;
+    color: #664930;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+/* Input Focus */
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #633812;
+    box-shadow: 0 0 5px #B99F89;
+}
+
+/* Validation Messages */
+td span {
+    display: block;
+    font-size: 12px;
+    line-height: 1.4;
+    margin-top: 4px;
+    overflow-wrap: break-word;
+}
+
+/* Buttons */
+.btn-submit,
+.btn-reset {
+    padding: 10px 22px;
+    margin: 8px;
+    border: 1px solid #997E67;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Submit Button */
+.btn-submit {
+    background: #664930;
+    color: #FFDBBB;
+}
+
+.btn-submit:hover {
+    background: #633812;
+    box-shadow: 0 4px 8px #997E67;
+}
+
+/* Reset Button */
+.btn-reset {
+    background: #8B2424;
+    color: white;
+    border-color: #702020;
+}
+
+.btn-reset:hover {
+    background: #641818;
+    box-shadow: 0 4px 8px #997E67;
+}
+
+/* Success Message */
+#successMessage {
+    text-align: center;
+}
+
+/* Footer */
+p {
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .page-header {
+        margin: -10px -10px 20px;
+        padding: 15px 8px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    h3 {
+        font-size: 20px;
+    }
+
+    .registration-form {
+        padding: 5px;
+    }
+
+    .section-card {
+        padding: 8px;
+    }
+
+    table {
+        border-spacing: 2px;
+    }
+
+    td {
+        padding: 3px;
+        font-size: 14px;
+    }
+
+    input,
+    select {
+        max-width: 100%;
+        font-size: 14px;
+        padding: 7px;
+    }
+
+    td span {
+        font-size: 11px;
+    }
+
+    .btn-submit,
+    .btn-reset {
+        padding: 9px 16px;
+        margin: 4px;
+    }
+
+    /* Validation Messages */
+td span {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 1.4;
+}
+}

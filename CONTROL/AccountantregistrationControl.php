@@ -1,229 +1,277 @@
 
 <?php
 
-session_start();
+include "../MODEL/db.php";
+
+$firstnameError = $lastnameError = $employeeidError = "";
+$emailError = $passwordError = $phoneError = "";
+$usernameError = $fileError = "";
+
+$success = "";
+
+$hasError = 0;
 
 
-// ==========================================
-// 1. LOAD PREVIOUS SESSION DATA
-// ==========================================
-
-$errors = $_SESSION["accountant_errors"] ?? [];
-$success = $_SESSION["accountant_success"] ?? "";
-$old = $_SESSION["accountant_old"] ?? [];
-
-unset(
-    $_SESSION["accountant_errors"],
-    $_SESSION["accountant_success"],
-    $_SESSION["accountant_old"]
-);
+if (isset($_POST["submit"])) {
 
 
-// ==========================================
-// 2. FORM SUBMISSION
-// ==========================================
-
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-
-    $errors = [];
-    $success = "";
-
-    // Receive form values
-
-    $firstname = (string)($_POST["firstname"] ?? "");
-    $lastname = (string)($_POST["lastname"] ?? "");
-    $employeeid = (string)($_POST["employeeid"] ?? "");
-    $phone = (string)($_POST["phone"] ?? "");
-    $email = (string)($_POST["email"] ?? "");
-    $username = (string)($_POST["username"] ?? "");
-    $password = (string)($_POST["password"] ?? "");
+    $firstname = trim($_POST["firstname"] ?? "");
+    $lastname = trim($_POST["lastname"] ?? "");
+    $employeeid = trim($_POST["employeeid"] ?? "");
+    $email = trim($_POST["email"] ?? "");
+    $password = $_POST["password"] ?? "";
+    $phone = trim($_POST["phone"] ?? "");
+    $username = trim($_POST["username"] ?? "");
 
 
-    // Keep previous values (except password)
+    // First Name Validation
 
-    $old = [
-        "firstname" => $firstname,
-        "lastname" => $lastname,
-        "employeeid" => $employeeid,
-        "phone" => $phone,
-        "email" => $email,
-        "username" => $username
-    ];
+    if (empty($firstname)) {
 
+        $firstnameError = "First Name is required.";
+        $hasError = 1;
 
-    // ==========================================
-    // 3. EMPTY() - REQUIRED FIELD VALIDATION
-    // ==========================================
-
-    if (empty($firstname) || preg_match("/^\s*$/", $firstname)) {
-        $errors["firstname"] = "First Name is required.";
     }
+    elseif (strlen($firstname) > 10) {
 
-    if (empty($lastname) || preg_match("/^\s*$/", $lastname)) {
-        $errors["lastname"] = "Last Name is required.";
+        $firstnameError = "First Name must contain 1 to 10 characters.";
+        $hasError = 1;
+
     }
+    elseif (!preg_match("/^[a-zA-Z ]+$/", $firstname)) {
 
-    if (empty($employeeid) || preg_match("/^\s*$/", $employeeid)) {
-        $errors["employeeid"] = "Employee ID is required.";
-    }
+        $firstnameError = "First Name must contain only letters and spaces.";
+        $hasError = 1;
 
-    if (empty($phone) || preg_match("/^\s*$/", $phone)) {
-        $errors["phone"] = "Phone number is required.";
-    }
-
-    if (empty($email) || preg_match("/^\s*$/", $email)) {
-        $errors["email"] = "Email is required.";
-    }
-
-    if (empty($username) || preg_match("/^\s*$/", $username)) {
-        $errors["username"] = "Username is required.";
-    }
-
-    if (empty($password) || preg_match("/^\s*$/", $password)) {
-        $errors["password"] = "Password is required.";
     }
 
 
-    // ==========================================
-    // 4. STRLEN() - NAME LENGTH VALIDATION
-    // ==========================================
+    // Last Name Validation
 
-    if (
-        !empty($firstname) &&
-        !preg_match("/^\s*$/", $firstname) &&
-        strlen($firstname) > 10
-    ) {
-        $errors["firstname"] = "First Name must contain 1 to 10 characters.";
+    if (empty($lastname)) {
+
+        $lastnameError = "Last Name is required.";
+        $hasError = 1;
+
     }
+    elseif (strlen($lastname) > 10) {
 
-    if (
-        !empty($lastname) &&
-        !preg_match("/^\s*$/", $lastname) &&
-        strlen($lastname) > 10
-    ) {
-        $errors["lastname"] = "Last Name must contain 1 to 10 characters.";
+        $lastnameError = "Last Name must contain 1 to 10 characters.";
+        $hasError = 1;
+
     }
+    elseif (!preg_match("/^[a-zA-Z ]+$/", $lastname)) {
 
+        $lastnameError = "Last Name must contain only letters and spaces.";
+        $hasError = 1;
 
-    // ==========================================
-    // 5. PREG_MATCH() - PHONE VALIDATION
-    // ==========================================
-
-    if (
-        !empty($phone) &&
-        !preg_match("/^\s*$/", $phone) &&
-        !preg_match("/^[0-9]{11}$/", $phone)
-    ) {
-        $errors["phone"] = "Phone number must contain exactly 11 digits.";
     }
 
 
-    // ==========================================
-    // 6. FILTER_VAR() - EMAIL VALIDATION
-    // ==========================================
+    // Employee ID Validation
 
-    if (
-        !empty($email) &&
-        !preg_match("/^\s*$/", $email) &&
-        !filter_var($email, FILTER_VALIDATE_EMAIL)
-    ) {
-        $errors["email"] = "Please enter a valid email address.";
+    if (empty($employeeid)) {
+
+        $employeeidError = "Employee ID is required.";
+        $hasError = 1;
+
     }
 
 
-    // ==========================================
-    // 7. PREG_MATCH() - USERNAME VALIDATION
-    // ==========================================
+    // Email Validation
 
-    if (
-        !empty($username) &&
-        !preg_match("/^\s*$/", $username) &&
-        preg_match("/\s/", $username)
-    ) {
-        $errors["username"] = "Username cannot contain spaces.";
+    if (empty($email)) {
+
+        $emailError = "Email is required.";
+        $hasError = 1;
+
+    }
+    elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+
+        $emailError = "Invalid email format.";
+        $hasError = 1;
+
     }
 
 
-    // ==========================================
-    // 8. FILE UPLOAD VALIDATION
-    // ==========================================
+    // Password Validation
 
-    $filePath = "";
+    if (empty($password)) {
+
+        $passwordError = "Password is required.";
+        $hasError = 1;
+
+    }
+    elseif (strlen($password) < 8) {
+
+        $passwordError = "Password must contain at least 8 characters.";
+        $hasError = 1;
+
+    }
+
+
+    // Phone Validation
+
+    if (empty($phone)) {
+
+        $phoneError = "Phone number is required.";
+        $hasError = 1;
+
+    }
+    elseif (!preg_match("/^01[3-9][0-9]{8}$/", $phone)) {
+
+        $phoneError = "Phone number must contain exactly 11 digits.";
+        $hasError = 1;
+
+    }
+
+
+    // Username Validation
+
+    if (empty($username)) {
+
+        $usernameError = "Username is required.";
+        $hasError = 1;
+
+    }
+
+
+    // File Validation
 
     if (
         !isset($_FILES["myfile"]) ||
-        $_FILES["myfile"]["error"] === UPLOAD_ERR_NO_FILE
+        $_FILES["myfile"]["error"] == UPLOAD_ERR_NO_FILE
     ) {
 
-        $errors["myfile"] = "Please select a file.";
+        $fileError = "Please upload a photo.";
+        $hasError = 1;
 
-    } elseif ($_FILES["myfile"]["error"] !== UPLOAD_ERR_OK) {
+    }
+    elseif ($_FILES["myfile"]["error"] != UPLOAD_ERR_OK) {
 
-        $errors["myfile"] = "File upload failed.";
+        $fileError = "File upload failed.";
+        $hasError = 1;
 
-    } else {
+    }
+    else {
 
-        $allowedTypes = [
-            "image/jpeg",
-            "image/png"
-        ];
+        $fileType = mime_content_type(
+            $_FILES["myfile"]["tmp_name"]
+        );
 
-        $fileType = mime_content_type($_FILES["myfile"]["tmp_name"]);
+        if (
+            $fileType != "image/jpeg" &&
+            $fileType != "image/png"
+        ) {
 
-        if (!in_array($fileType, $allowedTypes, true)) {
+            $fileError = "Only JPG and PNG files are allowed.";
+            $hasError = 1;
 
-            $errors["myfile"] = "Only JPG, JPEG and PNG files are allowed.";
+        }
 
-        } else {
+        if ($_FILES["myfile"]["size"] > 2 * 1024 * 1024) {
 
-            $uploadDirectory = __DIR__ . "/../uploads/";
+            $fileError = "File size must not exceed 2 MB.";
+            $hasError = 1;
 
-            if (!is_dir($uploadDirectory)) {
-                mkdir($uploadDirectory, 0777, true);
+        }
+
+    }
+
+
+    // Database Operations
+
+    if (empty($hasError)) {
+
+        $mydb = new mydb();
+
+        $connobj = $mydb->openConn();
+
+
+        // Check Existing Accountant
+
+        if ($mydb->checkAccountantExists(
+            $connobj,
+            $employeeid,
+            $email,
+            $username
+        )) {
+
+            $usernameError = "Employee ID, Email or Username already exists.";
+
+        }
+        else {
+
+            // Upload File
+
+            $uploadDir = __DIR__ . "/../uploads/";
+
+            if (!is_dir($uploadDir)) {
+
+                mkdir($uploadDir, 0777, true);
+
             }
 
-            $extension = strtolower(
-                pathinfo($_FILES["myfile"]["name"], PATHINFO_EXTENSION)
-            );
+            $extension = ($fileType == "image/png") ? "png" : "jpg";
 
-            $fileName = uniqid("accountant_", true) . "." . $extension;
+            $fileName = "accountant_" . time() . "_" .
+                        uniqid() . "." . $extension;
 
-            $filePath = $uploadDirectory . $fileName;
+            $uploadPath = $uploadDir . $fileName;
 
-            if (!move_uploaded_file(
+
+            if (move_uploaded_file(
                 $_FILES["myfile"]["tmp_name"],
-                $filePath
+                $uploadPath
             )) {
-                $errors["myfile"] = "Unable to save uploaded file.";
+
+
+                // Password Hash
+
+                $hashedPassword = password_hash(
+                    $password,
+                    PASSWORD_DEFAULT
+                );
+
+
+                // Insert Accountant
+
+                if ($mydb->insertAccountant(
+                    $connobj,
+                    $firstname,
+                    $lastname,
+                    $employeeid,
+                    $phone,
+                    $email,
+                    $fileName,
+                    $username,
+                    $hashedPassword
+                )) {
+
+                    $success = "Accountant Registration Successful!";
+
+                }
+                else {
+
+                    unlink($uploadPath);
+
+                    $success = "Registration Failed: " .
+                               $connobj->error;
+
+                }
+
             }
-        }
-    }
+            else {
 
+                $fileError = "File upload failed.";
 
-    // ==========================================
-    // 9. SAVE ERRORS OR SUCCESS MESSAGE
-    // ==========================================
+            }
 
-    if (!empty($errors)) {
-
-        $_SESSION["accountant_errors"] = $errors;
-        $_SESSION["accountant_old"] = $old;
-
-        // Remove uploaded file if another validation failed
-        if (!empty($filePath) && file_exists($filePath)) {
-            unlink($filePath);
         }
 
-    } else {
-
-        $_SESSION["accountant_success"] =
-            "All fields passed server-side validation.";
+        $mydb->closeConn($connobj);
 
     }
-
-
-    header("Location: ../VIEW/AccountantregistrationView.php");
-    exit();
 
 }
 

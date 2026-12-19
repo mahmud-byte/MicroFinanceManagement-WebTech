@@ -1,0 +1,155 @@
+/* General */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #FFDBBB;
+    color: #664930;
+    line-height: 1.6;
+}
+
+/* Header */
+.header {
+    background: #633812;
+    color: #FFDBBB;
+    padding: 20px;
+    border-bottom: 4px solid #8b5f38;
+    box-shadow: 0 3px 8px #CCBEB1;
+}
+
+h1 {
+    font-size: 40px;
+    margin: 0;
+}
+
+/* Navigation */
+.navbar {
+    background: #aa9786;
+    padding: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.nav-link {
+    padding: 8px;
+    margin: 3px;
+    color: #664930;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: 0.8s;
+}
+
+.nav-link:hover,
+.active {
+    background: #664930;
+    color: white;
+}
+
+/* Welcome */
+.welcome {
+    background: #FFDBBB;
+    padding: 30px 15px;
+}
+
+h2 {
+    color: #664930;
+    font-size: 26px;
+}
+
+.welcome-text {
+    max-width: 600px;
+    margin: 10px auto;
+}
+
+/* Buttons */
+.main-button {
+    background: #B99F89;
+    border: 1px solid #B99F89;
+    border-radius: 6px;
+    padding: 10px 20px;
+    margin: 8px;
+    transition: 0.3s;
+}
+
+.button-link {
+    color: #FFDBBB;
+    text-decoration: none;
+}
+
+.main-button:hover {
+    background: #997E67;
+    box-shadow: 0 4px 8px #CCBEB1;
+}
+
+/* About */
+.about-section {
+    padding: 10px;
+}
+
+.about-content,
+.services-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+/* Services */
+.services-section,
+.contact-section {
+    background: #CCBEB1;
+    padding: 10px;
+}
+
+.services-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: auto;
+}
+
+.service-title {
+    margin-bottom: 0;
+}
+
+/* Contact */
+.contact-text {
+    margin: 10px;
+}
+
+.contact-link {
+    color: #664930;
+    transition: 0.3s;
+}
+
+.contact-link:hover {
+    color: #997E67;
+}
+
+/* Footer */
+.footer {
+    background: #664930;
+    color: #FFDBBB;
+    padding: 12px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 24px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    .nav-link {
+        padding: 5px;
+        margin: 2px;
+    }
+
+    .main-button {
+        padding: 8px 12px;
+    }
+}
