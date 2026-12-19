@@ -1,0 +1,155 @@
+body.dashboard-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-header {
+    text-align: center;
+}
+
+.dashboard-header h2 {
+    margin: 0 0 8px;
+}
+
+.dashboard-header p {
+    margin: 0;
+}
+
+.dashboard-navbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.dashboard-navbar > span {
+    color: #ffdbbb;
+}
+
+.dashboard-logout {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+}
+
+.dashboard-navbar .logout-button {
+    min-width: 0;
+    min-height: 0;
+    margin: 10px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+.dashboard-navbar .logout-button:hover {
+    transform: none;
+    background: transparent;
+    box-shadow: none;
+    color: #ffdbbb;
+}
+
+.dashboard-main {
+    flex: 1;
+}
+
+.dashboard-card {
+    width: min(90%, 560px);
+    margin: 42px auto;
+    padding: 34px 32px;
+    border-radius: 10px;
+    background: #ccbeb1;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+    text-align: center;
+}
+
+.dashboard-kicker {
+    margin: 0 0 10px;
+    color: #806047;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.dashboard-card h2 {
+    margin: 0;
+    color: #633812;
+    font-size: 27px;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-intro {
+    max-width: 470px;
+    margin: 12px auto 0;
+    color: #664930;
+    line-height: 1.6;
+}
+
+.dashboard-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+.dashboard-button {
+    display: inline-block;
+    min-width: 170px;
+    padding: 12px 20px;
+    border: 1px solid #664930;
+    border-radius: 5px;
+    background: #664930;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 160ms ease, transform 160ms ease;
+}
+
+.dashboard-button:hover {
+    transform: translateY(-1px);
+    background: #633812;
+}
+
+.dashboard-home-link {
+    display: inline-block;
+    margin-top: 22px;
+    color: #633812;
+    font-weight: 700;
+}
+
+.dashboard-footer {
+    text-align: center;
+}
+
+.dashboard-button:focus-visible,
+.dashboard-home-link:focus-visible,
+.dashboard-navbar .nav-link:focus-visible,
+.dashboard-navbar .logout-button:focus-visible {
+    outline: 3px solid #633812;
+    outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+    .dashboard-card {
+        margin: 26px auto;
+        padding: 26px 20px;
+    }
+
+    .dashboard-card h2 {
+        font-size: 23px;
+    }
+
+    .dashboard-actions {
+        flex-direction: column;
+    }
+
+    .dashboard-button {
+        width: 100%;
+    }
+}

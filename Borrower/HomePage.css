@@ -1,0 +1,181 @@
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #FFDBBB;
+    color: #664930;
+    line-height: 1.6;
+}
+
+.header {
+    background: #633812;
+    color: #FFDBBB;
+    padding: 20px;
+    border-bottom: 4px solid #8b5f38;
+    box-shadow: 0 3px 8px #CCBEB1;
+}
+
+h1 {
+    font-size: 40px;
+    margin: 0;
+}
+
+.navbar {
+    background: #aa9786;
+    padding: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.dashboard-navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    display: inline-block;
+    padding: 8px;
+    margin: 3px;
+    color: #664930;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.logout-form {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+}
+
+.logout-button {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+.nav-link:hover,
+.active {
+    background: #664930;
+    color: white;
+}
+
+.welcome {
+    background: #FFDBBB;
+    padding: 30px 15px;
+}
+
+.welcome-text {
+    max-width: 600px;
+    margin: 10px auto;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+h2 {
+    color: #664930;
+    font-size: 26px;
+}
+
+.main-button {
+    display: inline-block;
+    background: #B99F89;
+    color: #FFDBBB;
+    border: 1px solid #B99F89;
+    border-radius: 6px;
+    padding: 10px 20px;
+    margin: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.button-link {
+    text-decoration: none;
+}
+
+.main-button:hover {
+    background: #997E67;
+    box-shadow: 0 4px 8px #CCBEB1;
+}
+
+.about-section {
+    padding: 10px;
+}
+
+.about-content,
+.services-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.services-section,
+.contact-section {
+    background: #CCBEB1;
+    padding: 10px;
+}
+
+.services-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.service-title {
+    margin-bottom: 0;
+}
+
+.contact-text {
+    margin: 10px;
+}
+
+.contact-link {
+    color: #664930;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.contact-link:hover {
+    color: #997E67;
+    text-decoration: underline;
+}
+
+.footer {
+    background: #664930;
+    color: #FFDBBB;
+    padding: 12px;
+}
+
+@media (max-width: 600px) {
+
+    h1 {
+        font-size: 24px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    .nav-link {
+        padding: 5px;
+        margin: 2px;
+    }
+
+    .main-button {
+        padding: 8px 12px;
+    }
+
+    .welcome-text {
+        font-size: 20px;
+    }
+}

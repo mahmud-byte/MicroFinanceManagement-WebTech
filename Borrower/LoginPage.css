@@ -1,0 +1,140 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #FFDBBB;
+    font-family: Arial, sans-serif;
+    color: #633812;
+}
+
+.header {
+    background-color: #664930;
+    color: white;
+    padding: 20px;
+}
+
+.header h1 {
+    margin-bottom: 10px;
+}
+
+.navbar {
+    background-color: #997E67;
+    padding: 15px;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-weight: bold;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #FFDBBB;
+}
+
+.login-container {
+    width: 90%;
+    max-width: 420px;
+    margin: 40px auto;
+    padding: 25px;
+    background-color: #CCBEB1;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.login-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #633812;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #997E67;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.form-group input:focus {
+    outline: none;
+    border: 2px solid #664930;
+}
+
+.error-message {
+    color: #B00020;
+    font-size: 13px;
+    margin-top: 5px;
+    min-height: 16px;
+}
+
+.success-message {
+    color: green;
+    text-align: center;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.form-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+button {
+    background-color: #664930;
+    color: white;
+    border: none;
+    padding: 11px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background-color: #633812;
+}
+
+.register-text {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.register-text a {
+    color: #633812;
+    font-weight: bold;
+}
+
+.footer {
+    color: #633812;
+    padding: 15px;
+}
+
+@media (max-width: 480px) {
+    .login-container {
+        margin: 25px auto;
+        padding: 20px;
+    }
+
+    .nav-link {
+        margin: 4px;
+        font-size: 13px;
+    }
+}
